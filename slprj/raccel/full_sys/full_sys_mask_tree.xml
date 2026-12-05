@@ -1,0 +1,1839 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MF0 version="1.1" packageUris="http://schema.mathworks.com/mf0/slsa_mm/R2020a">
+  <slsa.mm.MaskTree type="slsa.mm.MaskTree" uuid="65fb037f-8bff-4633-a4d0-99bca8f281c7">
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="fa66572e-4a61-4981-832f-230341abf0a4">
+      <blockPath>full_sys/IGBT//Diode2</blockPath>
+      <id>full_sys:10</id>
+      <masks type="slsa.mm.Mask" uuid="04034357-7df7-46db-9733-28b8941c0fae">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="3d62a8a3-17fa-43ef-a5b8-c1da3a84c9f7">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="05682059-5b35-4b4f-a7c6-7a300383dbb3">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="f1201315-ded2-4c47-a086-8762cc17e932">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="1c8294b1-009c-4f1c-b05a-52b5e967b079">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="5f6b9087-b1d9-4598-9bf6-bb24751f91ab">
+      <blockPath>full_sys/IGBT//Diode3</blockPath>
+      <id>full_sys:11</id>
+      <masks type="slsa.mm.Mask" uuid="8434e22f-3f79-49f0-bae9-3f50628cf9ab">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="7091cc50-1f46-4b57-b527-09f32a541b58">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="7625f5e3-28b1-4980-a333-90b211bd5469">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="30d131f0-8191-4f3e-a308-41dc9f89c2fc">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="3077b128-8899-44ce-b925-7b99ba26d5c6">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="998525e4-d521-4518-b0f6-7822ba80cd0a">
+      <blockPath>full_sys/Repeating Sequence</blockPath>
+      <id>full_sys:14</id>
+      <masks type="slsa.mm.Mask" uuid="9a557ef7-cfea-4ebe-9d39-c1b7dcca37d2">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="c1a24515-7609-40e8-b9a2-d828d11d441b">
+          <expression>[0 0.02/40 0.02/20]</expression>
+          <isTunable>true</isTunable>
+          <name>rep_seq_t</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="a1b86377-dd9a-4656-83ba-a56e285fb364">
+          <expression>[0 1 0]</expression>
+          <isTunable>true</isTunable>
+          <name>rep_seq_y</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>X = [];
+Y = [];
+if (length(rep_seq_t) ~= length(rep_seq_y)),
+  error(&apos;Length of time vector and output vector must be the same.&apos;)
+end
+dbl_rep_seq_t = double(rep_seq_t);
+dbl_rep_seq_y = double(rep_seq_y);
+period = max(dbl_rep_seq_t) - min(dbl_rep_seq_t);
+period = slResolve(sprintf(&apos;%0.5g&apos;,period), gcbh);
+[X, Y] = genRepeatingSequenceBlockIconData(dbl_rep_seq_t, dbl_rep_seq_y);
+</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="0c6ed577-ec76-4ab0-b7f2-0672169f1344">
+      <blockPath>full_sys/Repeating Sequence1</blockPath>
+      <id>full_sys:15</id>
+      <masks type="slsa.mm.Mask" uuid="42b75292-57e1-4e48-aa21-a77f75d9eac2">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="a86bd66b-d4f5-490e-8922-e9eabcc9ccd5">
+          <expression>[0 0.02/40 0.02/20]</expression>
+          <isTunable>true</isTunable>
+          <name>rep_seq_t</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="bdb105fe-e214-4114-acfd-610b85d0492d">
+          <expression>[0 1 0]</expression>
+          <isTunable>true</isTunable>
+          <name>rep_seq_y</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>X = [];
+Y = [];
+if (length(rep_seq_t) ~= length(rep_seq_y)),
+  error(&apos;Length of time vector and output vector must be the same.&apos;)
+end
+dbl_rep_seq_t = double(rep_seq_t);
+dbl_rep_seq_y = double(rep_seq_y);
+period = max(dbl_rep_seq_t) - min(dbl_rep_seq_t);
+period = slResolve(sprintf(&apos;%0.5g&apos;,period), gcbh);
+[X, Y] = genRepeatingSequenceBlockIconData(dbl_rep_seq_t, dbl_rep_seq_y);
+</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="fb8461e0-481d-4147-ab92-b71d581c8045">
+      <blockPath>full_sys/Series RLC Branch4</blockPath>
+      <id>full_sys:20</id>
+      <masks type="slsa.mm.Mask" uuid="dff8dcc4-6345-4b02-8b42-0e084cda1958">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="37b68a28-c22e-4a69-a829-516c7793da23">
+          <expression>2</expression>
+          <name>BranchType</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="5b3c4193-0277-4749-80c7-67488956d040">
+          <expression>100</expression>
+          <name>Resistance</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="731f02fb-f650-4af3-bcb1-417eac8eadab">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>[s1,s2,s3,s4,r1,r2,l1,l2,c1,c2,c3,c4] = powericon(&apos;Series RLC Branch&apos;,Resistance,Inductance,Capacitance,BranchType);
+powericon(&apos;RLCCback&apos;,gcb)
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="9335cfeb-a5af-46a0-80c4-58e642cd6417">
+      <blockPath>full_sys/Voltage Measurement</blockPath>
+      <id>full_sys:23</id>
+      <masks type="slsa.mm.Mask" uuid="21ebbe3b-917d-4e1d-88fb-dc121907dcc6">
+        <initializationCode>block = gcb;
+powericon(&apos;psbloadfunction&apos;,block,&apos;Measurement Block&apos;,&apos;Initialize&apos;);
+WantBlockChoice = powericon(&apos;MeasurementBlockInit&apos;,block);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="e07f29f1-eb45-46da-b219-e1b9f214a355">
+      <blockPath>full_sys/Battery2</blockPath>
+      <childrenIds>full_sys:25:158:2477</childrenIds>
+      <childrenIds>full_sys:25:158:2478</childrenIds>
+      <childrenIds>full_sys:25:158:2510</childrenIds>
+      <childrenIds>full_sys:25:158:2558</childrenIds>
+      <childrenIds>full_sys:25:158:2559</childrenIds>
+      <childrenIds>full_sys:25:158:2560</childrenIds>
+      <childrenIds>full_sys:25:35</childrenIds>
+      <childrenIds>full_sys:25:36</childrenIds>
+      <childrenIds>full_sys:25:84</childrenIds>
+      <id>full_sys:25</id>
+      <masks type="slsa.mm.Mask" uuid="52310a7f-fa1e-4649-8469-362c3d380ebf">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="7eabe632-5519-4882-99d5-246a75857820">
+          <expression>2</expression>
+          <isTunable>true</isTunable>
+          <name>BatType</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="095fc364-81c9-469a-8ef8-2838252559ef">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>ShowTempParam</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="62520373-9cb7-4db4-9364-4882f43f5abb">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>ShowAgeParam</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="ce38a774-5b32-4268-918e-9bcfc030a958">
+          <expression>75</expression>
+          <isTunable>true</isTunable>
+          <name>NomV</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="1165c490-9faf-48d3-8e33-3252aef2e9cb">
+          <expression>100</expression>
+          <isTunable>true</isTunable>
+          <name>NomQ</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="9f37cb80-7e67-433b-8cff-4cb8615b5ba7">
+          <expression>100</expression>
+          <isTunable>true</isTunable>
+          <name>SOC</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="57452843-83d5-484b-811a-68419706d1d5">
+          <expression>1</expression>
+          <isTunable>true</isTunable>
+          <name>Batt_Tr</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="680d75a0-7893-44b7-b57d-acf348d87b1b">
+          <expression>1</expression>
+          <isTunable>true</isTunable>
+          <name>PresetModel</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="8ca013ce-dbaa-48bc-ae72-cc0d440abfc0">
+          <expression>100</expression>
+          <isTunable>true</isTunable>
+          <name>MaxQ</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="1cc9d813-afbe-4d32-b421-a4a163d9c20f">
+          <expression>56.25</expression>
+          <isTunable>true</isTunable>
+          <name>MinV</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="e64aa851-70d9-4269-bfbc-86d4a8b0d812">
+          <expression>87.299</expression>
+          <isTunable>true</isTunable>
+          <name>FullV</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="e78e8c3f-75ba-4e03-9f12-a7d897f87700">
+          <expression>43.4783</expression>
+          <isTunable>true</isTunable>
+          <name>Dis_rate</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="0e9596bc-94d6-428d-b701-d4a6091427fa">
+          <expression>0.0075</expression>
+          <isTunable>true</isTunable>
+          <name>R</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="bef0726c-0980-4d94-b70d-38e30d37f3ce">
+          <expression>90.4348</expression>
+          <isTunable>true</isTunable>
+          <name>Normal_OP</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="803a4088-7c88-407e-9c70-00d3c93fae48">
+          <expression>[81.0289      4.91304]</expression>
+          <isTunable>true</isTunable>
+          <name>expZone</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="7cec55d6-bab3-452f-bf0e-2576f30481bf">
+          <expression>[6.5 13 32.5]</expression>
+          <isTunable>true</isTunable>
+          <name>current</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="c2e0bba0-8a24-49f7-94c1-6b1d1d4ad326">
+          <expression>2</expression>
+          <isTunable>true</isTunable>
+          <name>Units</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="e8b9030b-2e31-48b3-9d42-6abb3c90c7e4">
+          <expression>20</expression>
+          <isTunable>true</isTunable>
+          <name>Tci</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="c78c5f61-1160-4eb9-a86c-7c4457608f75">
+          <expression>20</expression>
+          <isTunable>true</isTunable>
+          <name>NomT</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="bd228817-b4d1-40e5-b41a-864487eabe55">
+          <expression>-30</expression>
+          <isTunable>true</isTunable>
+          <name>T2</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="8adc5fbd-32b3-4959-817a-b44ca4e4523b">
+          <expression>4.8</expression>
+          <isTunable>true</isTunable>
+          <name>MaxQ2</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="300b57b0-2de9-48d8-a6a0-ef4b53b20ed8">
+          <expression>7.1</expression>
+          <isTunable>true</isTunable>
+          <name>FullV2</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="38c6e6ab-ac80-4c2d-9cc0-87d4bbda7fbf">
+          <expression>5.655</expression>
+          <isTunable>true</isTunable>
+          <name>Normal_OP2</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="dfcd43cc-6487-4744-9fe3-af3040c2cdc7">
+          <expression>[6.58           1]</expression>
+          <isTunable>true</isTunable>
+          <name>expZone2</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="72062ac1-c8df-42e9-a7b9-a9d9a5a1c8ea">
+          <expression>0.6</expression>
+          <isTunable>true</isTunable>
+          <name>Rca</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="859f9013-25f9-41b2-9a29-5800ec0200c0">
+          <expression>2000</expression>
+          <isTunable>true</isTunable>
+          <name>ti</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="317b00dd-fb08-46b6-95b9-00a841808f55">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>Dp</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b4ef498b-f8f2-45bf-ae5f-5184a6c4ac06">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>Neq0</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="32605ec8-d3ec-479f-b0ab-ba9509f5920c">
+          <expression>1e6</expression>
+          <isTunable>true</isTunable>
+          <name>Tsim</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="e447dbf9-93d7-4b1e-a5cc-89ed8666cfc5">
+          <expression>25</expression>
+          <isTunable>true</isTunable>
+          <name>Ta1</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="c20c149c-91c4-44c4-895d-03e30c505b88">
+          <expression>5.4*0.9</expression>
+          <isTunable>true</isTunable>
+          <name>Qeol</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="5f9a89e5-e814-45de-94a9-6d0a96cae1a0">
+          <expression>0.013333*1.2</expression>
+          <isTunable>true</isTunable>
+          <name>Reol</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b5980d70-9b5e-4068-b94e-b0f97b2923d0">
+          <expression>[2.3478, 3]</expression>
+          <isTunable>true</isTunable>
+          <name>Char_age</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="750f2509-2532-45da-bb1e-2db9200a4296">
+          <expression>[2.3478, 10]</expression>
+          <isTunable>true</isTunable>
+          <name>Dis_age</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="fbeade15-12b3-4045-8772-79b74bd5eebc">
+          <expression>1500</expression>
+          <isTunable>true</isTunable>
+          <name>N1</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="d526c111-e2fd-4b4d-9c9f-80688ce94479">
+          <expression>10500</expression>
+          <isTunable>true</isTunable>
+          <name>N2</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="1db0018e-974c-4c5b-913b-4fcee5561f3f">
+          <expression>1000</expression>
+          <isTunable>true</isTunable>
+          <name>N3</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="ba201f31-20a1-4e98-aa33-a63cecaede4a">
+          <expression>1400</expression>
+          <isTunable>true</isTunable>
+          <name>N4</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="9c482d99-12d3-4df0-bb4a-58fa1886ee74">
+          <expression>45</expression>
+          <isTunable>true</isTunable>
+          <name>Ta2</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="d4eee84f-0010-442a-9405-b4f8ceb6cb0c">
+          <expression>950</expression>
+          <isTunable>true</isTunable>
+          <name>N5</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+BatteryCback(block,3)
+[Batt BT, WantBlockChoice, Ts] = BatteryParam(NomV,NomQ,MaxQ,MinV,FullV,Dis_rate,R,Normal_OP,expZone,block,0);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+BatteryCback(block,1);
+</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="811189c1-375c-490e-9dbc-53d93d20ae6e">
+      <blockPath>full_sys/Battery2/Model/Compare To Zero</blockPath>
+      <id>full_sys:25:158:2477</id>
+      <masks type="slsa.mm.Mask" uuid="b155cf3b-5c6b-43c9-9db3-2d97b3046abc">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="4ed1512f-0941-4d69-b725-9a1ee738a81d">
+          <expression>6</expression>
+          <name>relop</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="459811dc-c23f-4d73-b487-4c948e212b07">
+          <expression>1</expression>
+          <name>OutDataTypeStr</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="045bcb30-4290-4e24-a15d-55e646c1f991">
+          <expression>1</expression>
+          <name>ZeroCross</name>
+        </dialogParameters>
+        <initializationCode>blkName = gcb;
+
+if strcmp(get_param(gcbh,&apos;OutDataTypeStr&apos;),&apos;boolean&apos;)
+	setValue = &apos;boolean&apos;;
+else
+    setValue = &apos;fixdt(0, 8)&apos;;
+end
+
+set_param([blkName,&apos;/Compare&apos;],&apos;relop&apos;,relop, ...
+	&apos;OutDataTypeStr&apos;, setValue, &apos;ZeroCross&apos;, ZeroCross);</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>full_sys:25</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="97e5dd8d-e41d-4f37-9d22-1dc2a314459e">
+      <blockPath>full_sys/Battery2/Model/Compare To Zero2</blockPath>
+      <id>full_sys:25:158:2478</id>
+      <masks type="slsa.mm.Mask" uuid="10c7a6a5-a7f7-4f8d-937d-10c9d613de45">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="2ee6bdf6-3ec3-4929-ae8a-7e633fabeea6">
+          <expression>3</expression>
+          <name>relop</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="2a9a6a4b-f87c-41cf-8c5b-804eb80804b8">
+          <expression>1</expression>
+          <name>OutDataTypeStr</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b39ba081-6084-4247-9519-fda9fa2af889">
+          <expression>1</expression>
+          <name>ZeroCross</name>
+        </dialogParameters>
+        <initializationCode>blkName = gcb;
+
+if strcmp(get_param(gcbh,&apos;OutDataTypeStr&apos;),&apos;boolean&apos;)
+	setValue = &apos;boolean&apos;;
+else
+    setValue = &apos;fixdt(0, 8)&apos;;
+end
+
+set_param([blkName,&apos;/Compare&apos;],&apos;relop&apos;,relop, ...
+	&apos;OutDataTypeStr&apos;, setValue, &apos;ZeroCross&apos;, ZeroCross);</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>full_sys:25</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="c308aa8b-d790-4332-a1c6-a05845165e66">
+      <blockPath>full_sys/Battery2/Model/Exp/Compare To Zero2</blockPath>
+      <id>full_sys:25:158:2510</id>
+      <masks type="slsa.mm.Mask" uuid="439a07e0-014c-4ceb-aff4-a741fea40257">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="fad312d5-ac1f-44e3-99a6-34560eed5d96">
+          <expression>3</expression>
+          <name>relop</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="dbb83af1-6b96-47f0-a1ba-2b88991ce408">
+          <expression>1</expression>
+          <name>OutDataTypeStr</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="e6b414cf-f5f4-4b30-976f-739b3896f375">
+          <expression>1</expression>
+          <name>ZeroCross</name>
+        </dialogParameters>
+        <initializationCode>blkName = gcb;
+
+if strcmp(get_param(gcbh,&apos;OutDataTypeStr&apos;),&apos;boolean&apos;)
+	setValue = &apos;boolean&apos;;
+else
+    setValue = &apos;fixdt(0, 8)&apos;;
+end
+
+set_param([blkName,&apos;/Compare&apos;],&apos;relop&apos;,relop, ...
+	&apos;OutDataTypeStr&apos;, setValue, &apos;ZeroCross&apos;, ZeroCross);</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>full_sys:25</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="d20aa895-07fc-4256-aaff-fd777e6c4f12">
+      <blockPath>full_sys/Battery2/Model/Saturation Dynamic</blockPath>
+      <childrenIds>full_sys:25:158:2558:5</childrenIds>
+      <id>full_sys:25:158:2558</id>
+      <masks type="slsa.mm.Mask" uuid="45c02cfe-2168-41ce-9424-907f6ea0bea5">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="335dc3a0-06b8-44fe-9721-9861e18ec9a2">
+          <expression>[]</expression>
+          <name>OutMin</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="822d361f-e280-44e9-a6ac-f03c78a0d508">
+          <expression>[]</expression>
+          <name>OutMax</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="f386879f-e709-4983-ad38-337f25e79436">
+          <expression>Inherit: Same as second input</expression>
+          <name>OutDataTypeStr</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="d898d96e-64a1-49ef-ab3c-d0472802be9c">
+          <expression>0</expression>
+          <name>LockScale</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="d7a33aa3-3f0f-428b-b54d-162e35aa68b6">
+          <expression>3</expression>
+          <name>RndMeth</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="59a3fcdd-3969-44fe-96ce-565d88e15be3">
+          <expression>0</expression>
+          <name>DoSatur</name>
+        </dialogParameters>
+        <initializationCode>blkH = gcbh;
+blkName = getfullname(blkH);
+
+switch_blks = {&apos;Switch&apos;,&apos;Switch2&apos;}; 
+for i = 1:length(switch_blks)
+  set_param([blkName,&apos;/&apos;,switch_blks{i}], ...
+      &apos;RndMeth&apos;, RndMeth, ...
+	  &apos;DoSatur&apos;, DoSatur);
+end
+
+propBlk = [blkName, &apos;/Data Type Propagation&apos;];
+
+if strcmp(OutputDataTypeScalingMode, &apos;Same as second input&apos;)
+    set_param(propBlk, &apos;PropDataTypeMode&apos;, &apos;Inherit via propagation rule&apos;, ...
+                       &apos;PropScalingMode&apos;,  &apos;Inherit via propagation rule&apos;);
+else
+    scaling = OutScaling;
+    scalingMode = &apos;Specify via dialog&apos;;
+    switch OutputDataTypeScalingMode
+      case &apos;double&apos;
+        dataType = &apos;fixdt(&apos;&apos;double&apos;&apos;)&apos;;
+      case &apos;single&apos;
+        dataType = &apos;fixdt(&apos;&apos;single&apos;&apos;)&apos;;
+      case &apos;int8&apos;
+        dataType = &apos;fixdt(1,8,0)&apos;;
+      case &apos;uint8&apos;
+        dataType = &apos;fixdt(0,8,0)&apos;;
+      case &apos;int16&apos;
+        dataType = &apos;fixdt(1,16,0)&apos;;
+      case &apos;uint16&apos;
+        dataType = &apos;fixdt(0,16,0)&apos;;
+      case &apos;int32&apos;
+        dataType = &apos;fixdt(1,32,0)&apos;;
+      case &apos;uint32&apos;
+        dataType = &apos;fixdt(0,32,0)&apos;;
+      case &apos;Specify via dialog&apos;
+        dataType = OutDataType;
+        if ~isempty(OutDataTypeStr) &amp;&amp; isa(OutDataTypeStr,&apos;Simulink.NumericType&apos;) 
+          if strcmp(OutDataTypeStr.DataTypeMode, &apos;Fixed-point: unspecified scaling&apos;) 
+            scalingMode = &apos;Obtain via best precision&apos;;
+            range = [OutMin OutMax];
+            range = range(~isinf(range));
+            set_param(propBlk, &apos;ValuesUsedBestPrec&apos;, mat2str(range));
+          end
+        end
+    end
+    
+    set_param(propBlk, &apos;PropDataTypeMode&apos;, &apos;Specify via dialog&apos;, ...
+                       &apos;PropScalingMode&apos;,  scalingMode, ...
+                       &apos;PropDataType&apos;,     dataType, ...
+                       &apos;PropScaling&apos;,      scaling);
+end
+    
+</initializationCode>
+      </masks>
+      <parentId>full_sys:25</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="6f2e2f9f-f8c5-4389-badf-1dadfd473926">
+      <blockPath>full_sys/Battery2/Model/Saturation Dynamic/Data Type Propagation</blockPath>
+      <id>full_sys:25:158:2558:5</id>
+      <masks type="slsa.mm.Mask" uuid="6f4666e0-d941-41cc-9b03-85a63b3493eb">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="9cf418be-c54b-42ba-8f72-5bbc36b0197e">
+          <expression>2</expression>
+          <name>PropDataTypeMode</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="5f6259d4-6fa8-4dae-9267-b51d0175cfad">
+          <expression>1</expression>
+          <name>IfRefDouble</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="9fd9fea7-8d1f-4267-ae5f-9217499412b6">
+          <expression>2</expression>
+          <name>IfRefSingle</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="e27b3be8-f0b4-423b-b873-12a03565edc3">
+          <expression>1</expression>
+          <name>IsSigned</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="01703a6f-4ff3-4175-bb39-e6944896947b">
+          <expression>1</expression>
+          <name>NumBitsBase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="2e0993ee-a7f8-4ab4-b97c-a9bf35fa2a50">
+          <expression>1</expression>
+          <name>NumBitsMult</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="5cb953ef-4044-49ee-b52c-bae38527dd17">
+          <expression>0</expression>
+          <name>NumBitsAdd</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="3f65ed01-dcb0-49a2-8714-e0dd9aa9b0bc">
+          <expression>1:128</expression>
+          <name>NumBitsAllowFinal</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="94627662-1968-40eb-b7bd-318390be7f9f">
+          <expression>2</expression>
+          <name>PropScalingMode</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="27f7e50a-3bb8-4b2c-a136-20c66412dfba">
+          <expression>1</expression>
+          <name>SlopeBase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="bde4fe9d-54dc-4c43-aa30-8ca34342cd02">
+          <expression>1</expression>
+          <name>SlopeMult</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="48ccc735-a074-41b1-bbc5-c6ab12bf727f">
+          <expression>0</expression>
+          <name>SlopeAdd</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="e32c959e-a95e-43dd-b0e7-9cc7789eeec2">
+          <expression>1</expression>
+          <name>BiasBase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="aa242d0b-b1e6-4904-8fc8-938499e314f3">
+          <expression>1</expression>
+          <name>BiasMult</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="7861d92b-e185-480b-b9ff-b28016b4252d">
+          <expression>0</expression>
+          <name>BiasAdd</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>DblOver = 0;</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>full_sys:25:158:2558</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="713e1ed1-7cbb-4fa0-a090-30e38b3a98c6">
+      <blockPath>full_sys/Battery2/Model/Saturation Dynamic1</blockPath>
+      <childrenIds>full_sys:25:158:2559:5</childrenIds>
+      <id>full_sys:25:158:2559</id>
+      <masks type="slsa.mm.Mask" uuid="fa3e4e35-3d9e-4ef9-939e-4c399243bb82">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="45f1318e-f135-45b0-ad1a-39f4024736f6">
+          <expression>[]</expression>
+          <name>OutMin</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="8bdd8922-e7e4-46f3-b3dd-0a4d0125cf7b">
+          <expression>[]</expression>
+          <name>OutMax</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="30ea5987-947d-4558-a36b-e5bdd5a0f511">
+          <expression>Inherit: Same as second input</expression>
+          <name>OutDataTypeStr</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="42db44fb-fea5-412c-97f4-466048d19ed1">
+          <expression>0</expression>
+          <name>LockScale</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b52b233e-c296-42e1-8e53-8d7333128864">
+          <expression>3</expression>
+          <name>RndMeth</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="3b4918b6-fe72-4cf1-b9f4-d82fb2058764">
+          <expression>0</expression>
+          <name>DoSatur</name>
+        </dialogParameters>
+        <initializationCode>blkH = gcbh;
+blkName = getfullname(blkH);
+
+switch_blks = {&apos;Switch&apos;,&apos;Switch2&apos;}; 
+for i = 1:length(switch_blks)
+  set_param([blkName,&apos;/&apos;,switch_blks{i}], ...
+      &apos;RndMeth&apos;, RndMeth, ...
+	  &apos;DoSatur&apos;, DoSatur);
+end
+
+propBlk = [blkName, &apos;/Data Type Propagation&apos;];
+
+if strcmp(OutputDataTypeScalingMode, &apos;Same as second input&apos;)
+    set_param(propBlk, &apos;PropDataTypeMode&apos;, &apos;Inherit via propagation rule&apos;, ...
+                       &apos;PropScalingMode&apos;,  &apos;Inherit via propagation rule&apos;);
+else
+    scaling = OutScaling;
+    scalingMode = &apos;Specify via dialog&apos;;
+    switch OutputDataTypeScalingMode
+      case &apos;double&apos;
+        dataType = &apos;fixdt(&apos;&apos;double&apos;&apos;)&apos;;
+      case &apos;single&apos;
+        dataType = &apos;fixdt(&apos;&apos;single&apos;&apos;)&apos;;
+      case &apos;int8&apos;
+        dataType = &apos;fixdt(1,8,0)&apos;;
+      case &apos;uint8&apos;
+        dataType = &apos;fixdt(0,8,0)&apos;;
+      case &apos;int16&apos;
+        dataType = &apos;fixdt(1,16,0)&apos;;
+      case &apos;uint16&apos;
+        dataType = &apos;fixdt(0,16,0)&apos;;
+      case &apos;int32&apos;
+        dataType = &apos;fixdt(1,32,0)&apos;;
+      case &apos;uint32&apos;
+        dataType = &apos;fixdt(0,32,0)&apos;;
+      case &apos;Specify via dialog&apos;
+        dataType = OutDataType;
+        if ~isempty(OutDataTypeStr) &amp;&amp; isa(OutDataTypeStr,&apos;Simulink.NumericType&apos;) 
+          if strcmp(OutDataTypeStr.DataTypeMode, &apos;Fixed-point: unspecified scaling&apos;) 
+            scalingMode = &apos;Obtain via best precision&apos;;
+            range = [OutMin OutMax];
+            range = range(~isinf(range));
+            set_param(propBlk, &apos;ValuesUsedBestPrec&apos;, mat2str(range));
+          end
+        end
+    end
+    
+    set_param(propBlk, &apos;PropDataTypeMode&apos;, &apos;Specify via dialog&apos;, ...
+                       &apos;PropScalingMode&apos;,  scalingMode, ...
+                       &apos;PropDataType&apos;,     dataType, ...
+                       &apos;PropScaling&apos;,      scaling);
+end
+    
+</initializationCode>
+      </masks>
+      <parentId>full_sys:25</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="ce33b098-535c-46d0-9c77-583104604338">
+      <blockPath>full_sys/Battery2/Model/Saturation Dynamic1/Data Type Propagation</blockPath>
+      <id>full_sys:25:158:2559:5</id>
+      <masks type="slsa.mm.Mask" uuid="ea6e3fd4-aabb-4e17-8120-7ac1c437168e">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="f10e61b4-1d96-40d5-be28-e425b5ef61d9">
+          <expression>2</expression>
+          <name>PropDataTypeMode</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="03f7eee1-d8d0-46b7-958c-1b48948aee2a">
+          <expression>1</expression>
+          <name>IfRefDouble</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="1c287093-fc74-4a4e-a928-77ea0c708927">
+          <expression>2</expression>
+          <name>IfRefSingle</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b4d5d02e-6b12-42d3-a73c-f7cb0928a9f7">
+          <expression>1</expression>
+          <name>IsSigned</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="a09e5afb-a28a-4b08-9955-0ac7abb71f03">
+          <expression>1</expression>
+          <name>NumBitsBase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="80c3a448-64bc-4d85-ba39-60f9311f67f9">
+          <expression>1</expression>
+          <name>NumBitsMult</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="fe216e24-e78d-4213-a603-7f6853dfa8b0">
+          <expression>0</expression>
+          <name>NumBitsAdd</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="91e9a46b-409a-4165-9966-2ec27f3599df">
+          <expression>1:128</expression>
+          <name>NumBitsAllowFinal</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="bb92f925-c152-41c7-8e1f-863f7b3c1cd8">
+          <expression>2</expression>
+          <name>PropScalingMode</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="7e5d0ec9-b6be-4888-be69-a65e1ae08f99">
+          <expression>1</expression>
+          <name>SlopeBase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="334d40f0-bfde-4975-b092-0f887a73cf23">
+          <expression>1</expression>
+          <name>SlopeMult</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="962ac8f2-7b8b-4cef-a7b5-c365ff76c03f">
+          <expression>0</expression>
+          <name>SlopeAdd</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="cc0b17bc-da6c-4559-8e11-a267e888271b">
+          <expression>1</expression>
+          <name>BiasBase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="6679315b-4dde-4785-846b-cef80f0beeb2">
+          <expression>1</expression>
+          <name>BiasMult</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="542c8116-5778-4996-a46c-d973aff2b5b3">
+          <expression>0</expression>
+          <name>BiasAdd</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>DblOver = 0;</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>full_sys:25:158:2559</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="00612ef8-ed20-4bfb-8511-fa0a59396662">
+      <blockPath>full_sys/Battery2/Model/Saturation Dynamic2</blockPath>
+      <childrenIds>full_sys:25:158:2560:5</childrenIds>
+      <id>full_sys:25:158:2560</id>
+      <masks type="slsa.mm.Mask" uuid="a468bb7d-a434-4706-a5cf-e5a579f58e6f">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="be77fa80-d488-4f65-b043-ca1905ffbd4c">
+          <expression>[]</expression>
+          <name>OutMin</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="2424dde3-2a74-4d67-83a1-404bc192d22f">
+          <expression>[]</expression>
+          <name>OutMax</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="805b44e4-e3dd-4f91-a82c-d17fcd2545ed">
+          <expression>Inherit: Same as second input</expression>
+          <name>OutDataTypeStr</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="d7b402de-bc91-4430-8d18-7f2f59b81045">
+          <expression>0</expression>
+          <name>LockScale</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="0d59f02a-431b-43d0-b4fc-6f78a7bfa6d2">
+          <expression>3</expression>
+          <name>RndMeth</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="fb4f031f-c0aa-4102-b33d-3447ee4f24d3">
+          <expression>0</expression>
+          <name>DoSatur</name>
+        </dialogParameters>
+        <initializationCode>blkH = gcbh;
+blkName = getfullname(blkH);
+
+switch_blks = {&apos;Switch&apos;,&apos;Switch2&apos;}; 
+for i = 1:length(switch_blks)
+  set_param([blkName,&apos;/&apos;,switch_blks{i}], ...
+      &apos;RndMeth&apos;, RndMeth, ...
+	  &apos;DoSatur&apos;, DoSatur);
+end
+
+propBlk = [blkName, &apos;/Data Type Propagation&apos;];
+
+if strcmp(OutputDataTypeScalingMode, &apos;Same as second input&apos;)
+    set_param(propBlk, &apos;PropDataTypeMode&apos;, &apos;Inherit via propagation rule&apos;, ...
+                       &apos;PropScalingMode&apos;,  &apos;Inherit via propagation rule&apos;);
+else
+    scaling = OutScaling;
+    scalingMode = &apos;Specify via dialog&apos;;
+    switch OutputDataTypeScalingMode
+      case &apos;double&apos;
+        dataType = &apos;fixdt(&apos;&apos;double&apos;&apos;)&apos;;
+      case &apos;single&apos;
+        dataType = &apos;fixdt(&apos;&apos;single&apos;&apos;)&apos;;
+      case &apos;int8&apos;
+        dataType = &apos;fixdt(1,8,0)&apos;;
+      case &apos;uint8&apos;
+        dataType = &apos;fixdt(0,8,0)&apos;;
+      case &apos;int16&apos;
+        dataType = &apos;fixdt(1,16,0)&apos;;
+      case &apos;uint16&apos;
+        dataType = &apos;fixdt(0,16,0)&apos;;
+      case &apos;int32&apos;
+        dataType = &apos;fixdt(1,32,0)&apos;;
+      case &apos;uint32&apos;
+        dataType = &apos;fixdt(0,32,0)&apos;;
+      case &apos;Specify via dialog&apos;
+        dataType = OutDataType;
+        if ~isempty(OutDataTypeStr) &amp;&amp; isa(OutDataTypeStr,&apos;Simulink.NumericType&apos;) 
+          if strcmp(OutDataTypeStr.DataTypeMode, &apos;Fixed-point: unspecified scaling&apos;) 
+            scalingMode = &apos;Obtain via best precision&apos;;
+            range = [OutMin OutMax];
+            range = range(~isinf(range));
+            set_param(propBlk, &apos;ValuesUsedBestPrec&apos;, mat2str(range));
+          end
+        end
+    end
+    
+    set_param(propBlk, &apos;PropDataTypeMode&apos;, &apos;Specify via dialog&apos;, ...
+                       &apos;PropScalingMode&apos;,  scalingMode, ...
+                       &apos;PropDataType&apos;,     dataType, ...
+                       &apos;PropScaling&apos;,      scaling);
+end
+    
+</initializationCode>
+      </masks>
+      <parentId>full_sys:25</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="70480275-3331-40e9-97c8-9968c0e0140a">
+      <blockPath>full_sys/Battery2/Model/Saturation Dynamic2/Data Type Propagation</blockPath>
+      <id>full_sys:25:158:2560:5</id>
+      <masks type="slsa.mm.Mask" uuid="ddb0a689-6445-480f-8efa-b8c4b7ffefd7">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="04ae4c0b-53f5-4d7c-8161-7e88e1a45c94">
+          <expression>2</expression>
+          <name>PropDataTypeMode</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="beb20a6a-a0bf-4c49-85e4-249731d03bd3">
+          <expression>1</expression>
+          <name>IfRefDouble</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="fa8ace30-4449-4691-b71f-12155d54e002">
+          <expression>2</expression>
+          <name>IfRefSingle</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="6d2243dc-6951-4f2f-b72f-a13b61313113">
+          <expression>1</expression>
+          <name>IsSigned</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="8befa9f1-2991-47d2-b20a-a18cca0bf945">
+          <expression>1</expression>
+          <name>NumBitsBase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="8a00626e-3be8-464a-987a-71f3aa93506a">
+          <expression>1</expression>
+          <name>NumBitsMult</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="87250aff-fe3e-4f95-ad26-221f26bde571">
+          <expression>0</expression>
+          <name>NumBitsAdd</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="ca51106d-086c-403c-bcb6-64e597181cc4">
+          <expression>1:128</expression>
+          <name>NumBitsAllowFinal</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="bd02cbb0-98fd-4641-96a6-f5ad0c394eea">
+          <expression>2</expression>
+          <name>PropScalingMode</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="c4ad6e75-2881-4b2e-849e-1b0554fbb21b">
+          <expression>1</expression>
+          <name>SlopeBase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="6a6c8f92-454f-43ac-b6e2-2bd9011adb71">
+          <expression>1</expression>
+          <name>SlopeMult</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="19c45711-cf25-4f86-a9eb-1cf34a1df826">
+          <expression>0</expression>
+          <name>SlopeAdd</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="1e2b5cd9-a8e0-4dde-a67b-5868661994a1">
+          <expression>1</expression>
+          <name>BiasBase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="40460e96-add0-4a8a-84ac-9765ed5533b8">
+          <expression>1</expression>
+          <name>BiasMult</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b67d5a3e-3daa-4e3b-9fad-ecc1a7e89f0d">
+          <expression>0</expression>
+          <name>BiasAdd</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>DblOver = 0;</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>full_sys:25:158:2560</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="fed29d00-daa0-415f-a85a-721043c69f1b">
+      <blockPath>full_sys/Battery2/Controlled Voltage Source</blockPath>
+      <id>full_sys:25:35</id>
+      <masks type="slsa.mm.Mask" uuid="7ee3fc41-f144-4051-8f26-744ad0297f77">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="a41d22df-1faf-4897-a79a-b83841b9122a">
+          <expression>1</expression>
+          <name>Initialize</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="fbda5013-950a-46d0-8c7c-7fae9101d803">
+          <expression>1</expression>
+          <name>Source_Type</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="4b4be185-da39-4bd8-a082-63dfb1493fbc">
+          <expression>0</expression>
+          <name>Amplitude</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="30588369-8a1e-4ac3-85a6-38bff3824bdc">
+          <expression>0</expression>
+          <name>Phase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="17aff562-de45-4e03-be50-69fcd7d74b1c">
+          <expression>0</expression>
+          <name>Frequency</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="7ae0ff5a-eb97-4579-ada4-ecda1b75e5ef">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>powericon(&apos;psbloadfunction&apos;,gcb,&apos;goto&apos;,&apos;Initialize&apos;);
+powericon(&apos;ControlledSourcesCback&apos;,gcb);
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>full_sys:25</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="89ae9128-77a0-4c32-95b1-854a79b3b683">
+      <blockPath>full_sys/Battery2/Current Measurement</blockPath>
+      <id>full_sys:25:36</id>
+      <masks type="slsa.mm.Mask" uuid="2945e3ae-bf36-4616-bf99-a73c34f67224">
+        <initializationCode>block = gcb;
+powericon(&apos;psbloadfunction&apos;,block,&apos;Measurement Block&apos;,&apos;Initialize&apos;);
+WantBlockChoice = powericon(&apos;MeasurementBlockInit&apos;,block);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>full_sys:25</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="9f49a0e7-7c67-4e7d-8d6b-c98fe08364a7">
+      <blockPath>full_sys/Battery2/Series RLC Branch</blockPath>
+      <id>full_sys:25:84</id>
+      <masks type="slsa.mm.Mask" uuid="6b529bba-41f9-4ed0-a605-bc0cee784b8d">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="2bd08991-5d9a-4f29-aea6-fc225dfe403f">
+          <expression>2</expression>
+          <name>BranchType</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="af733d7c-74cf-4208-8fb8-22c7db2bd2ad">
+          <expression>Batt.R</expression>
+          <name>Resistance</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="c085dd67-c429-4f16-8d0e-16e0ec0289c3">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>[s1,s2,s3,s4,r1,r2,l1,l2,c1,c2,c3,c4] = powericon(&apos;Series RLC Branch&apos;,Resistance,Inductance,Capacitance,BranchType);
+powericon(&apos;RLCCback&apos;,gcb)
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>full_sys:25</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="eb54d440-4369-4c39-a0ee-4abbe10226b5">
+      <blockPath>full_sys/Current Measurement2</blockPath>
+      <id>full_sys:27</id>
+      <masks type="slsa.mm.Mask" uuid="691aaa8b-809e-4cf7-855d-18623eec1b24">
+        <initializationCode>block = gcb;
+powericon(&apos;psbloadfunction&apos;,block,&apos;Measurement Block&apos;,&apos;Initialize&apos;);
+WantBlockChoice = powericon(&apos;MeasurementBlockInit&apos;,block);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="b8e5224b-0765-4a5f-8605-dbdc41936857">
+      <blockPath>full_sys/IGBT//Diode4</blockPath>
+      <id>full_sys:43</id>
+      <masks type="slsa.mm.Mask" uuid="7c35ad94-d894-4765-9fda-97270a30dfa1">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="a560f98c-d183-4461-a10b-fc76de6f57b5">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="0e5e5ee0-3a03-47f6-976f-9f74c4600449">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="a7e04abe-623a-4377-b169-61e1643bce6e">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="c3df88ce-bcf9-4841-ae4e-2276dd7812b2">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="fa0a847f-c2fa-4912-84b0-14dcccc330bb">
+      <blockPath>full_sys/IGBT//Diode5</blockPath>
+      <id>full_sys:44</id>
+      <masks type="slsa.mm.Mask" uuid="8ab92a67-388b-4822-847f-8f748aff3809">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="f96455c0-e397-4e5c-b92c-9aa967ec82a0">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="0a5b3f09-6c68-46a0-ab1e-11a60187e864">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="cfc696d6-a8c3-4deb-afa0-fe2e6360222b">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="87b046b4-9b9b-4270-baf5-86d33453811f">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="cb17f5f6-2bda-4b3a-afcb-c35f0e830830">
+      <blockPath>full_sys/IGBT//Diode6</blockPath>
+      <id>full_sys:45</id>
+      <masks type="slsa.mm.Mask" uuid="a6ef7810-ccbf-4a42-88e8-4e7f2a5276ee">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="a6a3e1bb-d74f-47e7-be20-02c4f59f1ee9">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="0cbc5195-356c-4081-ae58-c32e624fd5a2">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="7a9dabdc-399a-4038-8188-fd02751314cd">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="3420c15a-58e2-48e1-966a-bf877f1a80cd">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="e20604a6-1317-4855-9979-bb71f4e1fe59">
+      <blockPath>full_sys/IGBT//Diode7</blockPath>
+      <id>full_sys:46</id>
+      <masks type="slsa.mm.Mask" uuid="61e98077-f9d8-420e-8005-0d199c14d34d">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="0cca0f51-44e7-44ae-8592-14f7c33a6759">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="2abfe7ef-38d4-421e-91df-a3f2b636a22b">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b1d4457b-651f-4234-85e4-061acd1078af">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="8b722cf1-9709-420c-bb9a-16d7fcf1f0e6">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="83bce111-0713-4d35-bd7f-e7b948b5a957">
+      <blockPath>full_sys/IGBT//Diode8</blockPath>
+      <id>full_sys:47</id>
+      <masks type="slsa.mm.Mask" uuid="f3770570-a151-43d3-8395-340229239108">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="1165147f-d4c7-463a-bd1e-51cbac6e7522">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="cb139430-73b1-4d72-bd11-2408d92b8b1d">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="744e81fb-0588-4fa0-a62a-72303519baf2">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="e09a817f-f3a3-49b2-a653-c20fe7870211">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="7f86f0e6-34a6-44b0-afc8-6213ae0d99e1">
+      <blockPath>full_sys/IGBT//Diode9</blockPath>
+      <id>full_sys:48</id>
+      <masks type="slsa.mm.Mask" uuid="2057d0c9-32ba-4760-9f69-abdbcf27314d">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="24af1e84-46d5-42c5-9e2f-9a63e347f2f4">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="0741bfbf-0ab0-45e9-a5e2-739e32efe3e7">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="0959ec2c-54e2-4dd1-afbb-65662b191d48">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b8c35d55-2fd4-4f38-a45a-3d1060cca526">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="e669b5b9-fe45-4206-9c1e-3a64165d3dfb">
+      <blockPath>full_sys/IGBT//Diode10</blockPath>
+      <id>full_sys:49</id>
+      <masks type="slsa.mm.Mask" uuid="e9120816-505e-4e0e-bf2c-ff64298e01e6">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="c994ce51-0677-4979-88da-d832a68c05ca">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="6ca1bd8e-0330-42d9-8c27-70494fd64145">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="99c6da42-29ba-4bcf-aaf8-45503d60056b">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="83479a2d-8f13-4d22-aba9-1c384b6ac8ea">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="734d1cb8-338f-4c6e-bf40-2b8e0549f9a1">
+      <blockPath>full_sys/IGBT//Diode11</blockPath>
+      <id>full_sys:50</id>
+      <masks type="slsa.mm.Mask" uuid="61832ccd-9693-4da5-b961-19b58a52af88">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="df6af202-2cfb-4687-af73-a906ad7a7165">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="d1bc2c1e-cc4c-4c04-97cb-611e0dde73cb">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="c4c64bb9-5e56-4263-a9d5-650287aab0e0">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="75d94e52-ed63-4346-9571-43e26cbcb184">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="a208cd5c-802d-4025-a32b-967b1a17b7fc">
+      <blockPath>full_sys/Linear Transformer</blockPath>
+      <id>full_sys:51</id>
+      <masks type="slsa.mm.Mask" uuid="c8bf462b-9f00-4661-8be5-572c650170d9">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="f9172bf7-35af-48a4-98f1-5c3283744166">
+          <expression>1</expression>
+          <name>UNITS</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="81805897-1acd-4ae8-9c40-9c158a5785f7">
+          <expression>[2e3 10000 ] </expression>
+          <name>NominalPower</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="c5ab8e6c-5506-4be8-a5b5-b789aa7cbac8">
+          <expression>[500 0 0]</expression>
+          <name>winding1</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="ce8c833a-8958-453f-9fbf-22f1d1200b3e">
+          <expression>[75 0 0]</expression>
+          <name>winding2</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="56606100-0931-489b-9fae-3b5c9cb6d14d">
+          <expression>0</expression>
+          <name>ThreeWindings</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="7a9394c0-0778-456d-8b1b-a9bff1e56d27">
+          <expression>[3.15e+05 66150 42.112]</expression>
+          <name>winding3</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="4a0408e0-68b3-43c2-8872-5bc0e2d15fa9">
+          <expression>[85555 1.3]</expression>
+          <name>RmLm</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="33bad180-de35-42db-ba25-a27b1fc067ec">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="e36befe6-8fd1-43ae-bb94-55e23d6d4415">
+          <expression>1</expression>
+          <name>DataType</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[ST,Ts,WantBlockChoice] = powericon(&apos;TransformerBlocksInit&apos;,&apos;Single Phase Linear&apos;,block,NominalPower,[],winding1,[],[],ThreeWindings,0,[],[],[],[],UNITS,&apos;&apos;,RmLm);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="b56789b4-f742-4c47-a90e-500c369f9fa8">
+      <blockPath>full_sys/Series RLC Branch</blockPath>
+      <id>full_sys:59</id>
+      <masks type="slsa.mm.Mask" uuid="a660cb9b-3f9c-45b6-a25c-0e8eba5415f2">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="592c3ddc-5e97-4c2e-8a2f-e18c50189a65">
+          <expression>3</expression>
+          <name>BranchType</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="8915e0bf-cc0d-4c1d-a29a-9d7fead2b676">
+          <expression>900e-7</expression>
+          <name>Inductance</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="64f1759f-40cc-4a60-a320-3f0f0168c83d">
+          <expression>0</expression>
+          <name>SetiL0</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="83f469ae-58f6-4b7e-880e-b1ee18a15340">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>[s1,s2,s3,s4,r1,r2,l1,l2,c1,c2,c3,c4] = powericon(&apos;Series RLC Branch&apos;,Resistance,Inductance,Capacitance,BranchType);
+powericon(&apos;RLCCback&apos;,gcb)
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="79a0f513-5090-4320-a237-065b24dcd96d">
+      <blockPath>full_sys/Series RLC Branch5</blockPath>
+      <id>full_sys:61</id>
+      <masks type="slsa.mm.Mask" uuid="e818289f-5d13-4787-83f4-977ccc77c272">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="92576833-0044-4a87-885a-105cde1e1eea">
+          <expression>4</expression>
+          <name>BranchType</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="49177216-e081-4ad0-987f-374aef1b0dab">
+          <expression>12000e-6</expression>
+          <name>Capacitance</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="bd276886-4d4d-47df-a112-65e45a207c2b">
+          <expression>0</expression>
+          <name>Setx0</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="6395bdc3-1630-4db4-bd98-200eeed16e65">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>[s1,s2,s3,s4,r1,r2,l1,l2,c1,c2,c3,c4] = powericon(&apos;Series RLC Branch&apos;,Resistance,Inductance,Capacitance,BranchType);
+powericon(&apos;RLCCback&apos;,gcb)
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="253489e7-3f31-4553-9891-b7d6fade2ab1">
+      <blockPath>full_sys/Series RLC Branch6</blockPath>
+      <id>full_sys:62</id>
+      <masks type="slsa.mm.Mask" uuid="5bd2047a-9df0-473a-afd5-937d4b547b38">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="f8326d1c-3721-489a-8de5-c0631a708f98">
+          <expression>4</expression>
+          <name>BranchType</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="7eae692e-a6a2-451e-8908-a65c121a0dc0">
+          <expression>350e-6</expression>
+          <name>Capacitance</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="5ff98ab3-0812-42e3-8f42-b2596288b461">
+          <expression>0</expression>
+          <name>Setx0</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b31c2539-ed36-4ac9-ac2b-fb0af01662cf">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>[s1,s2,s3,s4,r1,r2,l1,l2,c1,c2,c3,c4] = powericon(&apos;Series RLC Branch&apos;,Resistance,Inductance,Capacitance,BranchType);
+powericon(&apos;RLCCback&apos;,gcb)
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="f950571f-f0ba-4c29-8cf8-311da0205785">
+      <blockPath>full_sys/Voltage Measurement3</blockPath>
+      <id>full_sys:66</id>
+      <masks type="slsa.mm.Mask" uuid="be3c1a38-20a8-41ca-9db0-fe281fee6abf">
+        <initializationCode>block = gcb;
+powericon(&apos;psbloadfunction&apos;,block,&apos;Measurement Block&apos;,&apos;Initialize&apos;);
+WantBlockChoice = powericon(&apos;MeasurementBlockInit&apos;,block);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="41616b2d-a4e7-4081-b434-709b4efd5c45">
+      <blockPath>full_sys/Voltage Measurement4</blockPath>
+      <id>full_sys:67</id>
+      <masks type="slsa.mm.Mask" uuid="ca3aa998-d392-406b-b352-9163093fec68">
+        <initializationCode>block = gcb;
+powericon(&apos;psbloadfunction&apos;,block,&apos;Measurement Block&apos;,&apos;Initialize&apos;);
+WantBlockChoice = powericon(&apos;MeasurementBlockInit&apos;,block);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="c7034ddd-e70a-4e3e-bf0b-bb04dbd6b475">
+      <blockPath>full_sys/powergui1</blockPath>
+      <childrenIds>full_sys:68:1784</childrenIds>
+      <id>full_sys:68</id>
+      <masks type="slsa.mm.Mask" uuid="49c1e578-aabf-4ea2-982f-ee1d300f1d92">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="80781774-5c04-4be9-9bb3-3bf5572318e0">
+          <expression>2</expression>
+          <isTunable>true</isTunable>
+          <name>SimulationMode</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="63a33f06-5f3c-4c4b-b174-0b547e843312">
+          <expression>1e-6</expression>
+          <isTunable>true</isTunable>
+          <name>SampleTime</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="00eff931-4e90-489f-b607-4280e76c9501">
+          <expression>50</expression>
+          <isTunable>true</isTunable>
+          <name>Iterations</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="a248f4b0-e3ee-4745-9abd-0fcce510cb87">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>frequencyindice</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="73d9e257-20df-4f33-8087-1934de0286bd">
+          <expression>100e6</expression>
+          <isTunable>true</isTunable>
+          <name>Pbase</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="909db2b9-d7c4-45bf-a165-e4c77b21bfcf">
+          <expression>1e-4</expression>
+          <isTunable>true</isTunable>
+          <name>ErrMax</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="4236edca-a3f6-4969-a308-2be28cadd768">
+          <expression>2</expression>
+          <isTunable>true</isTunable>
+          <name>UnitsV</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="d0695806-62ee-4f1e-9fc8-ab59cdcbf544">
+          <expression>3</expression>
+          <isTunable>true</isTunable>
+          <name>UnitsW</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b4a2112f-316e-49e8-b555-c910a1dbf2d2">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>FunctionMessages</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="0f53605c-acb0-45e2-b3f0-756e24b8ab5b">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>echomessages</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="72e43833-2c1f-4d16-8532-d208d487c944">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>EnableUseOfTLC</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="9f763e3e-7be2-4593-abe5-0686ec6f543b">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>AutomaticDiscreteSolvers</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="818cccad-91c5-48be-a03f-07ad7802939c">
+          <expression>1</expression>
+          <isTunable>true</isTunable>
+          <name>SolverType</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="d9c4860f-3412-4284-ac19-90e8bb524969">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>methode</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="3b0272e6-fae8-422f-b88f-57d250c56fb3">
+          <expression>1</expression>
+          <isTunable>true</isTunable>
+          <name>x0status</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="8e7366f2-2e1a-4ad0-bc33-de68ec650ecb">
+          <expression>1e-4</expression>
+          <isTunable>true</isTunable>
+          <name>NonlinearTolerance</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="095ff350-2887-4553-959d-b93e9cc9eb7e">
+          <expression>100</expression>
+          <isTunable>true</isTunable>
+          <name>nMaxIteration</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="a64d1780-3767-4438-ad47-e2c6e3522908">
+          <expression>0</expression>
+          <isTunable>true</isTunable>
+          <name>ContinueOnMaxIteration</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>dispMessage = powergui(&apos;MaskInitialization&apos;,gcb,SimulationMode,SampleTime);</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="4ce83666-9009-4b83-b2ca-ee6943482e75">
+      <blockPath>full_sys/powergui1/EquivalentModel1</blockPath>
+      <id>full_sys:68:1784</id>
+      <masks type="slsa.mm.Mask" uuid="2a63e1ca-4ff4-4af0-a8e7-84458ea912d3">
+        <initializationCode>S  = GetDataForEquivalentModel(&apos;Discrete&apos;,gcbh);</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>full_sys:68</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="806c01b1-6c14-45b3-8bda-ec5489fa985f">
+      <blockPath>full_sys/Series RLC Branch1</blockPath>
+      <id>full_sys:74</id>
+      <masks type="slsa.mm.Mask" uuid="fc394b98-3b7a-4ccf-89cf-ffc51de253ab">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="2dab2cd1-1218-405d-8dbe-6ffcf13fb26d">
+          <expression>4</expression>
+          <name>BranchType</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="9df0fbde-29dc-4ecf-a42c-f8b7dfbe5d4c">
+          <expression>200e-6</expression>
+          <name>Capacitance</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="564613fd-1518-49c1-b607-fdaaa92bc495">
+          <expression>0</expression>
+          <name>Setx0</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="4ddd29b7-b958-4a93-908b-6e87e9aee652">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>[s1,s2,s3,s4,r1,r2,l1,l2,c1,c2,c3,c4] = powericon(&apos;Series RLC Branch&apos;,Resistance,Inductance,Capacitance,BranchType);
+powericon(&apos;RLCCback&apos;,gcb)
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="43d83617-2506-40ee-8dba-c8a9dd6d2f4c">
+      <blockPath>full_sys/Series RLC Branch2</blockPath>
+      <id>full_sys:75</id>
+      <masks type="slsa.mm.Mask" uuid="1ea37758-6fbe-4e63-8687-3075d857e65e">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="3ebfc851-0836-4693-90e7-5227b6e441c0">
+          <expression>3</expression>
+          <name>BranchType</name>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="bf9adf6f-6020-4632-a43b-4c36331656f1">
+          <expression>50e-3</expression>
+          <name>Inductance</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="ca59360d-e643-44fc-9018-a03e7bb2622b">
+          <expression>0</expression>
+          <name>SetiL0</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="a3db2ea7-19a6-44b7-88bc-d9d066a02c5b">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>[s1,s2,s3,s4,r1,r2,l1,l2,c1,c2,c3,c4] = powericon(&apos;Series RLC Branch&apos;,Resistance,Inductance,Capacitance,BranchType);
+powericon(&apos;RLCCback&apos;,gcb)
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="919a1134-7fa1-484e-a590-afab5ae6a663">
+      <blockPath>full_sys/Voltage Measurement1</blockPath>
+      <id>full_sys:77</id>
+      <masks type="slsa.mm.Mask" uuid="5e041898-98c9-4d07-b904-00746d199572">
+        <initializationCode>block = gcb;
+powericon(&apos;psbloadfunction&apos;,block,&apos;Measurement Block&apos;,&apos;Initialize&apos;);
+WantBlockChoice = powericon(&apos;MeasurementBlockInit&apos;,block);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="05f32612-56df-47e7-9b95-62bca4257afc">
+      <blockPath>full_sys/IGBT//Diode</blockPath>
+      <id>full_sys:8</id>
+      <masks type="slsa.mm.Mask" uuid="8fa765a3-724b-4031-a139-5b41b1dc8524">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="d5ccdcff-9e91-4ac3-bb38-e60a9ad1be1a">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="9200cdd7-4b48-4b54-9031-79530e1e784b">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="92b7d02e-a0a0-44ed-b153-92cc142d54ce">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="05a7a387-7599-4f7d-9247-664f1abe454e">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="e70e6680-0bef-4eb2-a2cd-57aff78864a8">
+      <blockPath>full_sys/Voltage Measurement2</blockPath>
+      <id>full_sys:82</id>
+      <masks type="slsa.mm.Mask" uuid="33888c5d-9c3a-4626-a625-98731ce54d9b">
+        <initializationCode>block = gcb;
+powericon(&apos;psbloadfunction&apos;,block,&apos;Measurement Block&apos;,&apos;Initialize&apos;);
+WantBlockChoice = powericon(&apos;MeasurementBlockInit&apos;,block);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+power_initmask();</initializationCode>
+        <skipInitializationCode>true</skipInitializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="775d5220-4409-4989-8817-8ad4fd6c7351">
+      <blockPath>full_sys/IGBT//Diode1</blockPath>
+      <id>full_sys:9</id>
+      <masks type="slsa.mm.Mask" uuid="50d76d82-1e32-40d8-983c-3d4708398b7e">
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="9442cfb1-9073-4ba7-89f5-aee10b981252">
+          <expression>1e-3</expression>
+          <name>Ron</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="58e6d974-ee35-46da-8cd9-c798569d8cc7">
+          <expression>1e5</expression>
+          <name>Rs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="b2952d35-f542-4165-be62-aba34a478d1f">
+          <expression>inf</expression>
+          <name>Cs</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <dialogParameters type="slsa.mm.DialogParameterInfo" uuid="2bc93087-de53-40a9-b23a-14bf41c0ca1e">
+          <expression>1</expression>
+          <name>Measurements</name>
+          <refersToVariables>true</refersToVariables>
+        </dialogParameters>
+        <initializationCode>block = gcb;
+[WantBlockChoice,Ts,X,Y,Ron] = powericon(&apos;SwitchesInit&apos;,&apos;IGBT/Diode&apos;,block,Rs,Cs,Ron);
+powericon(&apos;SetInternalModels&apos;,&apos;set&apos;,block,WantBlockChoice);
+Vf = 0;</initializationCode>
+      </masks>
+      <parentId>root</parentId>
+    </maskedBlocks>
+    <maskedBlocks type="slsa.mm.MaskedBlock" uuid="0bab9f29-6df8-46b5-bd57-4eb20d79ea47">
+      <childrenIds>full_sys:10</childrenIds>
+      <childrenIds>full_sys:11</childrenIds>
+      <childrenIds>full_sys:14</childrenIds>
+      <childrenIds>full_sys:15</childrenIds>
+      <childrenIds>full_sys:20</childrenIds>
+      <childrenIds>full_sys:23</childrenIds>
+      <childrenIds>full_sys:25</childrenIds>
+      <childrenIds>full_sys:27</childrenIds>
+      <childrenIds>full_sys:43</childrenIds>
+      <childrenIds>full_sys:44</childrenIds>
+      <childrenIds>full_sys:45</childrenIds>
+      <childrenIds>full_sys:46</childrenIds>
+      <childrenIds>full_sys:47</childrenIds>
+      <childrenIds>full_sys:48</childrenIds>
+      <childrenIds>full_sys:49</childrenIds>
+      <childrenIds>full_sys:50</childrenIds>
+      <childrenIds>full_sys:51</childrenIds>
+      <childrenIds>full_sys:59</childrenIds>
+      <childrenIds>full_sys:61</childrenIds>
+      <childrenIds>full_sys:62</childrenIds>
+      <childrenIds>full_sys:66</childrenIds>
+      <childrenIds>full_sys:67</childrenIds>
+      <childrenIds>full_sys:68</childrenIds>
+      <childrenIds>full_sys:74</childrenIds>
+      <childrenIds>full_sys:75</childrenIds>
+      <childrenIds>full_sys:77</childrenIds>
+      <childrenIds>full_sys:8</childrenIds>
+      <childrenIds>full_sys:82</childrenIds>
+      <childrenIds>full_sys:9</childrenIds>
+      <id>root</id>
+    </maskedBlocks>
+  </slsa.mm.MaskTree>
+</MF0>
